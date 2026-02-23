@@ -1,0 +1,90 @@
+<div class="h-screen w-screen flex flex-col bg-gray-100 overflow-hidden text-gray-800">
+
+  <!-- Top App Bar -->
+  <header class="flex items-center justify-between px-4 py-3 bg-white shadow-sm z-10 shrink-0 h-16">
+    <div class="flex items-center">
+      <p-button icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="sidebarVisible = true"></p-button>
+    </div>
+    <div class="flex-1 px-4">
+      <span class="p-input-icon-left w-full mx-auto block">
+        <i class="pi pi-search"></i>
+        <input type="text" pInputText placeholder="Search" class="w-full !rounded-full !bg-gray-200 !border-none" />
+      </span>
+    </div>
+    <div class="flex items-center gap-3">
+      <p-button icon="pi pi-bell" [text]="true" severity="secondary" [rounded]="true"></p-button>
+      <p-avatar icon="pi pi-user" shape="circle" class="cursor-pointer border border-gray-300 rounded-full"></p-avatar>
+    </div>
+  </header>
+
+  <!-- Side Navigation / Hamburger Menu -->
+  <p-drawer [(visible)]="sidebarVisible">
+    <h3>Memory Place</h3>
+    <ul class="list-none p-0 m-0 mt-6">
+      <li class="mb-4"><a routerLink="/dashboard" (click)="sidebarVisible = false"
+          class="flex items-center gap-3 text-lg cursor-pointer hover:text-blue-500"><i class="pi pi-home"></i>
+          Dashboard</a></li>
+      <li class="mb-4"><a routerLink="/map/1" (click)="sidebarVisible = false"
+          class="flex items-center gap-3 text-lg cursor-pointer hover:text-blue-500"><i class="pi pi-map"></i> My
+          Maps</a></li>
+      <li class="mb-4"><a class="flex items-center gap-3 text-lg cursor-pointer hover:text-blue-500"><i
+            class="pi pi-cog"></i> Settings</a></li>
+    </ul>
+  </p-drawer>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 overflow-y-auto overflow-x-hidden relative">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav
+    class="flex items-center justify-around px-4 py-2 bg-white shrink-0 h-16 safe-area-bottom shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+    <p-button icon="pi pi-home" [text]="true" severity="secondary" size="large" class="text-3xl"
+      routerLink="/dashboard"></p-button>
+    <p-button icon="pi pi-plus-circle" [text]="true" severity="secondary" size="large" class="text-3xl"
+      (onClick)="addPinVisible = true"></p-button>
+    <p-button icon="pi pi-th-large" [text]="true" severity="secondary" size="large" class="text-3xl"></p-button>
+  </nav>
+
+  <!-- Create Pin Modal -->
+  <p-dialog header="Create your first Pin" [(visible)]="addPinVisible" [modal]="true"
+    [style]="{width: '90vw', maxWidth: '400px'}" [draggable]="false" [resizable]="false">
+    <div class="flex flex-col gap-4 mt-2">
+      <div class="flex flex-col gap-2">
+        <label for="pinName" class="font-semibold text-gray-700">Name</label>
+        <input pInputText id="pinName" [(ngModel)]="newPinName" placeholder="Name the pin"
+          class="w-full bg-gray-200 border-none" />
+      </div>
+
+      <div class="flex flex-col gap-2 mt-4">
+        <label class="font-semibold text-gray-700">Icon</label>
+        <div class="flex justify-between items-center gap-2 overflow-x-auto pb-2 hide-scrollbar">
+          <div *ngFor="let icon of icons" (click)="selectIcon(icon.id)" [class.ring-2]="selectedIcon === icon.id"
+            [class.ring-blue-500]="selectedIcon === icon.id"
+            class="w-16 h-16 rounded-lg bg-gray-100 flex items-center justify-center cursor-pointer flex-shrink-0 transition-shadow">
+            <i [class]="icon.class" class="text-3xl"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-6">
+        <p-button label="Create random" styleClass="w-full bg-gray-300 text-gray-800 border-none rounded-full"
+          (onClick)="createRandom()"></p-button>
+        <p-button label="Create" styleClass="w-full bg-gray-600 text-white border-none rounded-full"
+          (onClick)="createPin()" [disabled]="!newPinName || !selectedIcon"></p-button>
+      </div>
+    </div>
+  </p-dialog>
+</div>
+
+<style>
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
